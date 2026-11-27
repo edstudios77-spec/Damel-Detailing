@@ -1,7 +1,7 @@
 # DAMEL DETAILING SERVICES — Website
 
-A minimal, type-led website in the black-and-gold direction from the brief: 8 pages, responsive, no build step.
-Upload this whole folder to any static host (Netlify, Cloudflare Pages, GitHub Pages or shared hosting) and it works.
+A minimal, corporate website in flat black and gold: 8 pages, responsive, no build step.
+Hosted on Vercel; any static host (Netlify, Cloudflare Pages, GitHub Pages or shared hosting) also works.
 
 | Page | File |
 |---|---|
@@ -22,17 +22,17 @@ the service arrangement (`visit` / `mobile` / `both`), and gallery photos are al
 - Empty social links are hidden automatically.
 
 ## 2. Photos
-Until real photos are added, image areas show a dark "gloss" surface (light moving across black paint).
-To use a photo, add an `<img>` inside that block and add the class `has-img`:
+The site is designed to look complete without photos. The **Our Work** page shows placeholder tiles
+(the logo on a dark panel) until real photos are added:
 
-```html
-<div class="gloss hero-visual has-img"><img src="assets/img/hero.jpg" alt="Freshly detailed black car"></div>
-```
-
-- **Home hero:** the wide block under the headline in `index.html` (use about 2400px wide, under 400 KB).
-- **Paint care / About:** the tall blocks in `index.html` and `about.html` (4:5 portrait).
-- **Work / gallery:** put images in `assets/img/gallery/` and list them in `config.js` (examples in the file). Before/after pairs are supported.
+- Put images in `assets/img/gallery/` (about 1600px wide, under 300 KB each) and list them in `config.js`
+  (examples are in the file). Single photos and before/after pairs are both supported.
 - Use real photos of the business's own work only.
+
+## Logo & sharing
+- `assets/img/logo.png`: flat gold logo on a transparent background (used in the header, menu, footer and gallery tiles).
+- `assets/img/og.png`: the 1200×630 image shown when the link is shared on WhatsApp, iMessage, Facebook, X or LinkedIn.
+- If the site moves to its own domain, update `SITE_URL` in the `og:` and `twitter:` tags of each page.
 
 ## 3. Prices
 Edit `pricing.html`. Each package price currently says "Price on request" (prices also appear on the home page, `index.html`); replace it with e.g. `From $60` (in the right currency).

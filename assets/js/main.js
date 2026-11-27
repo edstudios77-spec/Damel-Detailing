@@ -52,6 +52,13 @@
   });
 
   var socialNames = { instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok" };
+  $$(".js-socials-inline").forEach(function (box) {
+    var links = [];
+    Object.keys(C.socials || {}).forEach(function (k) {
+      if (C.socials[k]) links.push('<a href="' + esc(C.socials[k]) + '" target="_blank" rel="noopener">' + (socialNames[k] || k) + "</a>");
+    });
+    box.innerHTML = links.join(" &nbsp;&middot;&nbsp; ");
+  });
   $$(".js-socials").forEach(function (box) {
     var html = "";
     Object.keys(C.socials || {}).forEach(function (k) {
@@ -80,19 +87,18 @@
   /* ---------- Gallery ---------- */
   var catNames = { exterior: "Exterior", interior: "Interior", paint: "Paint", engine: "Engine", wheels: "Wheels" };
   function surface(src, alt, tag) {
-    var t = tag ? '<span class="tag mono">' + tag + "</span>" : "";
-    if (src) return '<div class="gloss has-img"><img src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy">' + t + "</div>";
-    return '<div class="gloss"><div class="grain"></div>' + t + "</div>";
+    var t = tag ? '<span class="tag' + (tag === "After" ? " after" : "") + '">' + tag + "</span>" : "";
+    if (src) return '<div class="ph">' + t + '<img class="photo" src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy"></div>';
+    return '<div class="ph">' + t + '<img class="mark" src="assets/img/logo.png" alt="" loading="lazy"></div>';
   }
   function renderGallery(box, limit) {
     var items = (C.gallery || []).slice();
-    var placeholder = !items.length;
-    if (placeholder) {
+    if (!items.length) {
       items = [
         { caption: "Full detail", category: "exterior" },
-        { caption: "Seat & carpet clean", category: "interior", pair: true },
-        { caption: "Two-stage machine polish", category: "paint" },
-        { caption: "Wheels & arches", category: "wheels" },
+        { caption: "Seat and carpet clean", category: "interior", pair: true },
+        { caption: "Machine polish", category: "paint" },
+        { caption: "Wheels and arches", category: "wheels" },
         { caption: "Engine bay", category: "engine", pair: true },
         { caption: "Interior reset", category: "interior" }
       ];
@@ -105,11 +111,11 @@
       } else if (it.pair) {
         inner = '<div class="pair">' + surface("", "", "Before") + surface("", "", "After") + "</div>";
       } else if (it.src) {
-        inner = '<button class="gloss has-img" type="button" data-full="' + esc(it.src) + '"><img src="' + esc(it.src) + '" alt="' + esc(it.caption || "Detailing work") + '" loading="lazy"></button>';
+        inner = '<button class="ph" type="button" data-full="' + esc(it.src) + '"><img class="photo" src="' + esc(it.src) + '" alt="' + esc(it.caption || "Detailing work") + '" loading="lazy"></button>';
       } else {
         inner = surface("", "", "");
       }
-      return '<figure class="rv" data-cat="' + esc(it.category || "") + '">' + inner +
+      return '<figure data-cat="' + esc(it.category || "") + '">' + inner +
         "<figcaption><span>" + esc(it.caption || "") + '</span><span class="mono">' + (catNames[it.category] || "") + "</span></figcaption></figure>";
     }).join("");
   }

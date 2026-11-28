@@ -1,11 +1,11 @@
 /* =========================================================
-   DAMEL DETAILING SERVICES — SITE SETTINGS
+   DEMEL DETAILING SERVICES — SITE SETTINGS
    ---------------------------------------------------------
    Edit the values below to update contact details, opening
    hours, social links and gallery photos across EVERY page.
    Leave a value as "" to hide it.
    ========================================================= */
-window.DAMEL = {
+window.DEMEL = {
   // Phone number as it should appear on screen
   phoneDisplay: "+00 000 000 0000",
   // Same number in international format, digits only with leading + (used for click-to-call)
@@ -15,7 +15,7 @@ window.DAMEL = {
   // e.g. 447700900123
   whatsapp: "",
 
-  email: "hello@dameldetailing.com",
+  email: "hello@demeldetailing.com",
 
   // Shown in the footer and on the Contact page
   location: "Service area to be confirmed",

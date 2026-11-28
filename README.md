@@ -1,4 +1,4 @@
-# DAMEL DETAILING SERVICES — Website
+# DEMEL DETAILING SERVICES — Website
 
 A minimal, corporate website in flat black and gold: 8 pages, responsive, no build step.
 Hosted on Vercel; any static host (Netlify, Cloudflare Pages, GitHub Pages or shared hosting) also works.
@@ -44,7 +44,7 @@ Remove any package or add-on the business does not offer.
 - [ ] Replace the placeholder review cards in `testimonials.html` with **genuine** reviews (with permission)
 - [ ] Edit the About copy to reflect the real story/experience
 - [ ] Add real photos + logo (the current logo is a text wordmark)
-- [ ] Update the email domain if `dameldetailing.com` is not the real domain
+- [ ] Update the email domain if `demeldetailing.com` is not the real domain
 - [ ] Test: click-to-call, WhatsApp, email and the booking form on a phone
 - [ ] Confirm who owns the domain, hosting and admin logins
 

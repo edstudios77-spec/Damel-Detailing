@@ -1,7 +1,7 @@
-/* DAMEL DETAILING SERVICES — site behaviour. Settings live in config.js */
+/* DEMEL DETAILING SERVICES — site behaviour. Settings live in config.js */
 (function () {
   "use strict";
-  var C = window.DAMEL || {};
+  var C = window.DEMEL || {};
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
@@ -42,7 +42,7 @@
     el.textContent = C.email;
   });
   $$(".js-wa").forEach(function (el) {
-    var url = waUrl(el.getAttribute("data-msg") || "Hi DAMEL, I'd like to ask about a detail.");
+    var url = waUrl(el.getAttribute("data-msg") || "Hi DEMEL, I'd like to ask about a detail.");
     if (url) { el.href = url; el.target = "_blank"; el.rel = "noopener"; }
     else { el.href = "contact.html"; }
   });
@@ -208,7 +208,7 @@
 
     wireForm(booking, function (f) {
       return [
-        "Appointment request: DAMEL DETAILING SERVICES",
+        "Appointment request: DEMEL DETAILING SERVICES",
         "",
         "Name: " + val(f, "name"),
         "Phone: " + val(f, "phone"),
@@ -221,17 +221,17 @@
         "Contact by: " + val(f, "contact"),
         val(f, "notes") && "Notes: " + val(f, "notes")
       ].filter(function (l) { return l !== false && l !== null; }).filter(function (l, i) { return l || i === 1; }).join("\n");
-    }, "Appointment request: DAMEL DETAILING SERVICES");
+    }, "Appointment request: DEMEL DETAILING SERVICES");
   }
 
   var contact = $("#contact-form");
   if (contact) {
     wireForm(contact, function (f) {
-      return ["Website enquiry: DAMEL DETAILING SERVICES", "",
+      return ["Website enquiry: DEMEL DETAILING SERVICES", "",
         "Name: " + val(f, "name"), "Phone: " + val(f, "phone"),
         val(f, "email") ? "Email: " + val(f, "email") : null, "", val(f, "message")
       ].filter(function (l) { return l !== null; }).join("\n");
-    }, "Website enquiry: DAMEL DETAILING SERVICES");
+    }, "Website enquiry: DEMEL DETAILING SERVICES");
   }
 
   /* ---------- Hero background slideshow ---------- */

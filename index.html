@@ -69,10 +69,12 @@
 
     <section class="hero">
       <div class="hero-main">
-        <div class="hero-media">
-          <figure><img src="assets/img/hero-polish.jpg" alt="Machine polishing a black car bonnet" width="736" height="919" fetchpriority="high"><figcaption>Machine polishing</figcaption></figure>
-          <figure><img src="assets/img/hero-engine.jpg" alt="Engine bay being cleaned with foam and a detailing brush" width="800" height="1000"><figcaption>Engine bay detailing</figcaption></figure>
+        <!-- Hero slideshow: add more slides by copying an <img> line (first one shows on load) -->
+        <div class="hero-bg" aria-hidden="true">
+          <img class="on" src="assets/img/hero-polish.jpg" alt="" style="object-position:50% 62%" fetchpriority="high">
+          <img src="assets/img/hero-engine.jpg" alt="" style="object-position:50% 45%" loading="lazy">
         </div>
+        <div class="hero-dots" role="group" aria-label="Hero images"></div>
         <div class="wrap">
           <div class="hero-copy">
             <span class="kicker">Professional vehicle detailing</span>

@@ -234,6 +234,41 @@
     }, "Website enquiry: DAMEL DETAILING SERVICES");
   }
 
+  /* ---------- Hero background slideshow ---------- */
+  var slides = $$(".hero-bg img");
+  var dotsBox = $(".hero-dots");
+  if (slides.length > 1 && dotsBox) {
+    var idx = 0, timer = null;
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var dots = slides.map(function (_, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", "Show image " + (i + 1));
+      b.addEventListener("click", function () { show(i); restart(); });
+      dotsBox.appendChild(b);
+      return b;
+    });
+    function show(i) {
+      slides[idx].classList.remove("on");
+      dots[idx].removeAttribute("aria-current");
+      idx = (i + slides.length) % slides.length;
+      slides[idx].classList.add("on");
+      dots[idx].setAttribute("aria-current", "true");
+    }
+    function restart() {
+      if (timer) clearInterval(timer);
+      if (!still) timer = setInterval(function () { show(idx + 1); }, 6000);
+    }
+    dots[0].setAttribute("aria-current", "true");
+    slides.forEach(function (img) { img.removeAttribute("loading"); });
+    restart();
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) { clearInterval(timer); timer = null; } else restart();
+    });
+  } else if (dotsBox) {
+    dotsBox.remove();
+  }
+
   /* ---------- Year + reveal ---------- */
   $$(".js-year").forEach(function (el) { el.textContent = new Date().getFullYear(); });
   if ("IntersectionObserver" in window) {

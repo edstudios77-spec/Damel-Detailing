@@ -94,27 +94,32 @@ body:not(.menu-open) .menu { display: none; }
 .menu nav a[aria-current="page"] { color: var(--gold); }
 .menu-foot { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 24px; }
 
-/* ---------- Hero (standalone) ---------- */
+/* ---------- Hero (standalone, full screen) ---------- */
 .hero {
   min-height: calc(100svh - 80px); display: flex; flex-direction: column;
   border-bottom: 1px solid var(--line);
 }
-.hero-main { flex: 1; display: flex; align-items: center; padding: clamp(56px, 8vh, 96px) 0; }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
-.hero h1 { margin-bottom: 24px; }
+.hero-main { position: relative; flex: 1; display: flex; align-items: center; padding: clamp(64px, 10vh, 120px) 0; }
+.hero-media {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 50%;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--black);
+}
+.hero-media figure { position: relative; margin: 0; overflow: hidden; background: var(--panel); }
+.hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-media figure:first-child img { object-position: 45% 50%; }
+.hero-media figure:last-child img { object-position: 50% 45%; }
+.hero-media figcaption {
+  position: absolute; left: 16px; bottom: 16px; z-index: 1;
+  background: var(--black); color: var(--white); font-size: 13px; font-weight: 500;
+  padding: 6px 10px; border-left: 2px solid var(--gold);
+}
+.hero-main > .wrap { width: 100%; }
+.hero-copy { width: calc(50% - 56px); }
+.hero h1 { font-size: clamp(2.5rem, 4.2vw, 4rem); margin-bottom: 24px; }
 .hero .lead { margin-bottom: 36px; }
-.hero-card { border: 1px solid var(--line-2); background: var(--panel); padding: 32px; }
-.hero-card h2 { font-size: 1.35rem; margin-bottom: 6px; }
-.hero-card > p { color: var(--grey); font-size: 15px; margin-bottom: 22px; }
-.hero-card ol { list-style: none; padding: 0; margin: 0 0 26px; counter-reset: s; }
-.hero-card li { counter-increment: s; display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 15px; }
-.hero-card li::before { content: counter(s); color: var(--gold); font-weight: 600; }
-.hero-card li strong { display: block; color: var(--white); font-weight: 500; }
-.hero-card li span { color: var(--grey); }
-.hero-card .btn { width: 100%; }
-.hero-card .alt { display: block; text-align: center; margin-top: 14px; font-size: 14px; color: var(--grey); }
-.hero-card .alt a { color: var(--gold); }
-.hero-strip { border-top: 1px solid var(--line); }
+.hero-note { margin-top: 28px; font-size: 14px; color: var(--grey); max-width: 44ch; }
+.hero-note a { color: var(--gold); }
+.hero-strip { border-top: 1px solid var(--line); background: var(--black); position: relative; z-index: 1; }
 .hero-strip ul { display: grid; grid-template-columns: repeat(4, 1fr); }
 .hero-strip li { padding: 22px 24px; font-size: 15px; color: var(--grey); }
 .hero-strip li + li { border-left: 1px solid var(--line); }
@@ -122,14 +127,16 @@ body:not(.menu-open) .menu { display: none; }
 .hero-strip strong { display: block; color: var(--white); font-weight: 500; }
 @media (max-width: 900px) {
   .hero { min-height: 0; }
-  .hero-grid { grid-template-columns: 1fr; }
+  .hero-main { display: block; padding: 0 0 56px; }
+  .hero-media { position: relative; width: 100%; height: min(78vw, 520px); }
+  .hero-copy { width: auto; padding-top: 40px; }
+  .hero-media figcaption { left: 10px; bottom: 10px; font-size: 12px; }
   .hero-strip ul { grid-template-columns: 1fr 1fr; }
   .hero-strip li { padding: 18px 16px 18px 0; }
   .hero-strip li + li { border-left: 0; }
   .hero-strip li:nth-child(even) { border-left: 1px solid var(--line); padding-left: 16px; }
   .hero-strip li:nth-child(n+3) { border-top: 1px solid var(--line); }
 }
-@media (max-width: 520px) { .hero-card { padding: 24px 20px; } }
 
 /* ---------- Sections ---------- */
 .sec { padding: clamp(72px, 10vw, 120px) 0; }

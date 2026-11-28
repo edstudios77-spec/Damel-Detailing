@@ -350,3 +350,19 @@ fieldset.f { border: 0; margin: 0; padding: 0; min-width: 0; }
   .mbar .btn { height: 48px; }
   body { padding-bottom: 70px; }
 }
+
+/* ---------- Home: slideshow runs up behind the header ---------- */
+.home .hdr {
+  position: fixed; left: 0; right: 0; top: 0;
+  background: transparent; border-bottom-color: rgba(255, 255, 255, .14);
+  transition: background-color .3s, border-color .3s;
+}
+.home .hdr.scrolled { background: var(--black); border-bottom-color: var(--line); }
+.home .hdr .nav a { color: #e6e6e6; }
+.home .hdr .nav a:hover { color: var(--white); }
+.home .hdr .menu-btn { border-color: rgba(255, 255, 255, .4); }
+.home .hero { min-height: 100svh; }
+.home .hero-main { padding-top: calc(80px + clamp(64px, 10vh, 120px)); }
+@media (max-width: 900px) {
+  .home .hero-main { min-height: 86svh; padding-top: calc(80px + 56px); }
+}
